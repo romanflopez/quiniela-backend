@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "total": 1,
+  "sorteos": [
+    {
+      "sorteo_id": "51749",
+      "fecha": "05/12/2025",
+      "fecha_scraping": "2025-12-05T19:10:43.188665"
+    }
+  ]
+}

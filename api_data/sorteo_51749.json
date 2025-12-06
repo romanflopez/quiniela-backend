@@ -1,0 +1,363 @@
+{
+  "success": true,
+  "sorteo_id": "51749",
+  "total_quinielas": 4,
+  "data": [
+    {
+      "nombre_quiniela": "Buenos Aires",
+      "sorteo_id": "51749",
+      "modalidad": null,
+      "letras": null,
+      "numeros": [
+        {
+          "posicion": "01",
+          "numero": "5255"
+        },
+        {
+          "posicion": "02",
+          "numero": "3436"
+        },
+        {
+          "posicion": "03",
+          "numero": "6310"
+        },
+        {
+          "posicion": "04",
+          "numero": "8909"
+        },
+        {
+          "posicion": "05",
+          "numero": "2517"
+        },
+        {
+          "posicion": "06",
+          "numero": "2087"
+        },
+        {
+          "posicion": "07",
+          "numero": "5108"
+        },
+        {
+          "posicion": "08",
+          "numero": "2773"
+        },
+        {
+          "posicion": "09",
+          "numero": "2751"
+        },
+        {
+          "posicion": "10",
+          "numero": "4969"
+        },
+        {
+          "posicion": "11",
+          "numero": "1384"
+        },
+        {
+          "posicion": "12",
+          "numero": "4491"
+        },
+        {
+          "posicion": "13",
+          "numero": "8186"
+        },
+        {
+          "posicion": "14",
+          "numero": "9884"
+        },
+        {
+          "posicion": "15",
+          "numero": "2712"
+        },
+        {
+          "posicion": "16",
+          "numero": "1300"
+        },
+        {
+          "posicion": "17",
+          "numero": "4386"
+        },
+        {
+          "posicion": "18",
+          "numero": "5292"
+        },
+        {
+          "posicion": "19",
+          "numero": "6643"
+        },
+        {
+          "posicion": "20",
+          "numero": "0257"
+        }
+      ],
+      "cantidad_numeros": 20
+    },
+    {
+      "nombre_quiniela": "Ciudad",
+      "sorteo_id": "51749",
+      "modalidad": "PREVIA",
+      "letras": "CHHR",
+      "numeros": [
+        {
+          "posicion": "01",
+          "numero": "7241"
+        },
+        {
+          "posicion": "02",
+          "numero": "8752"
+        },
+        {
+          "posicion": "03",
+          "numero": "5119"
+        },
+        {
+          "posicion": "04",
+          "numero": "0240"
+        },
+        {
+          "posicion": "05",
+          "numero": "4421"
+        },
+        {
+          "posicion": "06",
+          "numero": "0992"
+        },
+        {
+          "posicion": "07",
+          "numero": "5981"
+        },
+        {
+          "posicion": "08",
+          "numero": "6578"
+        },
+        {
+          "posicion": "09",
+          "numero": "6944"
+        },
+        {
+          "posicion": "10",
+          "numero": "2032"
+        },
+        {
+          "posicion": "11",
+          "numero": "6671"
+        },
+        {
+          "posicion": "12",
+          "numero": "5737"
+        },
+        {
+          "posicion": "13",
+          "numero": "1593"
+        },
+        {
+          "posicion": "14",
+          "numero": "9651"
+        },
+        {
+          "posicion": "15",
+          "numero": "8774"
+        },
+        {
+          "posicion": "16",
+          "numero": "8750"
+        },
+        {
+          "posicion": "17",
+          "numero": "0794"
+        },
+        {
+          "posicion": "18",
+          "numero": "6703"
+        },
+        {
+          "posicion": "19",
+          "numero": "8014"
+        },
+        {
+          "posicion": "20",
+          "numero": "8191"
+        }
+      ],
+      "cantidad_numeros": 20
+    },
+    {
+      "nombre_quiniela": "Córdoba",
+      "sorteo_id": "51749",
+      "modalidad": null,
+      "letras": null,
+      "numeros": [
+        {
+          "posicion": "01",
+          "numero": "0183"
+        },
+        {
+          "posicion": "02",
+          "numero": "6978"
+        },
+        {
+          "posicion": "03",
+          "numero": "1493"
+        },
+        {
+          "posicion": "04",
+          "numero": "5557"
+        },
+        {
+          "posicion": "05",
+          "numero": "7495"
+        },
+        {
+          "posicion": "06",
+          "numero": "4593"
+        },
+        {
+          "posicion": "07",
+          "numero": "4090"
+        },
+        {
+          "posicion": "08",
+          "numero": "0150"
+        },
+        {
+          "posicion": "09",
+          "numero": "3968"
+        },
+        {
+          "posicion": "10",
+          "numero": "2340"
+        },
+        {
+          "posicion": "11",
+          "numero": "5455"
+        },
+        {
+          "posicion": "12",
+          "numero": "3178"
+        },
+        {
+          "posicion": "13",
+          "numero": "8187"
+        },
+        {
+          "posicion": "14",
+          "numero": "9218"
+        },
+        {
+          "posicion": "15",
+          "numero": "6561"
+        },
+        {
+          "posicion": "16",
+          "numero": "3797"
+        },
+        {
+          "posicion": "17",
+          "numero": "3363"
+        },
+        {
+          "posicion": "18",
+          "numero": "2045"
+        },
+        {
+          "posicion": "19",
+          "numero": "7073"
+        },
+        {
+          "posicion": "20",
+          "numero": "5627"
+        }
+      ],
+      "cantidad_numeros": 20
+    },
+    {
+      "nombre_quiniela": "Santa Fe",
+      "sorteo_id": "51749",
+      "modalidad": null,
+      "letras": null,
+      "numeros": [
+        {
+          "posicion": "01",
+          "numero": "1299"
+        },
+        {
+          "posicion": "02",
+          "numero": "9151"
+        },
+        {
+          "posicion": "03",
+          "numero": "5818"
+        },
+        {
+          "posicion": "04",
+          "numero": "3918"
+        },
+        {
+          "posicion": "05",
+          "numero": "4752"
+        },
+        {
+          "posicion": "06",
+          "numero": "2252"
+        },
+        {
+          "posicion": "07",
+          "numero": "4370"
+        },
+        {
+          "posicion": "08",
+          "numero": "4982"
+        },
+        {
+          "posicion": "09",
+          "numero": "7906"
+        },
+        {
+          "posicion": "10",
+          "numero": "9949"
+        },
+        {
+          "posicion": "11",
+          "numero": "0953"
+        },
+        {
+          "posicion": "12",
+          "numero": "5348"
+        },
+        {
+          "posicion": "13",
+          "numero": "5582"
+        },
+        {
+          "posicion": "14",
+          "numero": "6268"
+        },
+        {
+          "posicion": "15",
+          "numero": "4778"
+        },
+        {
+          "posicion": "16",
+          "numero": "5418"
+        },
+        {
+          "posicion": "17",
+          "numero": "6220"
+        },
+        {
+          "posicion": "18",
+          "numero": "5265"
+        },
+        {
+          "posicion": "19",
+          "numero": "1847"
+        },
+        {
+          "posicion": "20",
+          "numero": "3441"
+        }
+      ],
+      "cantidad_numeros": 20
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 Quinielas - Resultados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        
+        .quinielas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .quiniela-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .quiniela-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .quiniela-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .quiniela-nombre {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .quiniela-modalidad {
+            background: #764ba2;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .letras-section {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .letras-title {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .letras {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            letter-spacing: 8px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .numeros-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+        
+        .numero-item {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 15px 10px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+        
+        .numero-item:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+        }
+        
+        .numero-posicion {
+            font-size: 0.75em;
+            color: #a0aec0;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .numero-valor {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2d3748;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .stats-section {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stats-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-numero {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-veces {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .info-bar {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        .sorteo-info {
+            font-size: 1.2em;
+        }
+        
+        .sorteo-fecha {
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 2em;
+            padding: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .quinielas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .numeros-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 Quinielas de Argentina</h1>
+        <p class="subtitle">Resultados en Tiempo Real</p>
+        
+        <div id="info-bar" class="info-bar"></div>
+        <div id="content" class="loading">Cargando resultados...</div>
+        <div id="stats" class="stats-section" style="display: none;"></div>
+    </div>
+
+    <script>
+        async function cargarDatos() {
+            try {
+                // Cargar el sorteo más reciente (51749)
+                const response = await fetch('api_data/sorteo_51749.json');
+                const data = await response.json();
+                
+                if (!data.success) {
+                    throw new Error('Error en los datos');
+                }
+                
+                // Mostrar info del sorteo
+                const infoBar = document.getElementById('info-bar');
+                const primeraQuiniela = data.data[0];
+                infoBar.innerHTML = `
+                    <div class="sorteo-info">
+                        📅 Sorteo <span class="sorteo-fecha">#${data.sorteo_id}</span> | 
+                        Total de Quinielas: <span class="sorteo-fecha">${data.total_quinielas}</span>
+                    </div>
+                `;
+                
+                // Mostrar quinielas
+                const content = document.getElementById('content');
+                content.className = 'quinielas-grid';
+                content.innerHTML = '';
+                
+                data.data.forEach(quiniela => {
+                    const card = document.createElement('div');
+                    card.className = 'quiniela-card';
+                    
+                    let letrasHTML = '';
+                    if (quiniela.letras) {
+                        letrasHTML = `
+                            <div class="letras-section">
+                                <div class="letras-title">🔤 Letras</div>
+                                <div class="letras">${quiniela.letras}</div>
+                            </div>
+                        `;
+                    }
+                    
+                    const numerosHTML = quiniela.numeros.map(num => `
+                        <div class="numero-item">
+                            <div class="numero-posicion">#${num.posicion}</div>
+                            <div class="numero-valor">${num.numero}</div>
+                        </div>
+                    `).join('');
+                    
+                    let emoji = '🎯';
+                    if (quiniela.nombre_quiniela === 'Ciudad') emoji = '🏙️';
+                    else if (quiniela.nombre_quiniela === 'Buenos Aires') emoji = '🌆';
+                    else if (quiniela.nombre_quiniela === 'Santa Fe') emoji = '🏛️';
+                    else if (quiniela.nombre_quiniela === 'Córdoba') emoji = '⛰️';
+                    
+                    card.innerHTML = `
+                        <div class="quiniela-header">
+                            <div class="quiniela-nombre">${emoji} ${quiniela.nombre_quiniela}</div>
+                            ${quiniela.modalidad ? `<div class="quiniela-modalidad">${quiniela.modalidad}</div>` : ''}
+                        </div>
+                        ${letrasHTML}
+                        <div class="numeros-grid">
+                            ${numerosHTML}
+                        </div>
+                    `;
+                    
+                    content.appendChild(card);
+                });
+                
+                // Cargar estadísticas
+                cargarEstadisticas();
+                
+            } catch (error) {
+                document.getElementById('content').innerHTML = `
+                    <div style="color: white; text-align: center; padding: 50px;">
+                        <h2>❌ Error al cargar los datos</h2>
+                        <p>${error.message}</p>
+                        <p style="margin-top: 20px;">Asegúrate de que los archivos JSON estén en la carpeta api_data/</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function cargarEstadisticas() {
+            try {
+                const response = await fetch('api_data/estadisticas.json');
+                const data = await response.json();
+                
+                if (!data.success) return;
+                
+                const statsSection = document.getElementById('stats');
+                statsSection.style.display = 'block';
+                
+                statsSection.innerHTML = `
+                    <div class="stats-title">📊 Números Más Frecuentes</div>
+                    <div class="stats-grid">
+                        ${data.top_20.map(stat => `
+                            <div class="stat-item">
+                                <div class="stat-numero">${stat.numero}</div>
+                                <div class="stat-veces">${stat.veces} veces</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Error al cargar estadísticas:', error);
+            }
+        }
+        
+        // Cargar datos al iniciar
+        cargarDatos();
+        
+        // Recargar cada 5 minutos (por si hay actualizaciones)
+        setInterval(cargarDatos, 5 * 60 * 1000);
+    </script>
+</body>
+</html>
+

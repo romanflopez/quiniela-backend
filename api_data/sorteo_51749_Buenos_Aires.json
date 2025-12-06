@@ -1,0 +1,92 @@
+{
+  "success": true,
+  "data": {
+    "nombre_quiniela": "Buenos Aires",
+    "sorteo_id": "51749",
+    "modalidad": null,
+    "letras": null,
+    "numeros": [
+      {
+        "posicion": "01",
+        "numero": "5255"
+      },
+      {
+        "posicion": "02",
+        "numero": "3436"
+      },
+      {
+        "posicion": "03",
+        "numero": "6310"
+      },
+      {
+        "posicion": "04",
+        "numero": "8909"
+      },
+      {
+        "posicion": "05",
+        "numero": "2517"
+      },
+      {
+        "posicion": "06",
+        "numero": "2087"
+      },
+      {
+        "posicion": "07",
+        "numero": "5108"
+      },
+      {
+        "posicion": "08",
+        "numero": "2773"
+      },
+      {
+        "posicion": "09",
+        "numero": "2751"
+      },
+      {
+        "posicion": "10",
+        "numero": "4969"
+      },
+      {
+        "posicion": "11",
+        "numero": "1384"
+      },
+      {
+        "posicion": "12",
+        "numero": "4491"
+      },
+      {
+        "posicion": "13",
+        "numero": "8186"
+      },
+      {
+        "posicion": "14",
+        "numero": "9884"
+      },
+      {
+        "posicion": "15",
+        "numero": "2712"
+      },
+      {
+        "posicion": "16",
+        "numero": "1300"
+      },
+      {
+        "posicion": "17",
+        "numero": "4386"
+      },
+      {
+        "posicion": "18",
+        "numero": "5292"
+      },
+      {
+        "posicion": "19",
+        "numero": "6643"
+      },
+      {
+        "posicion": "20",
+        "numero": "0257"
+      }
+    ],
+    "cantidad_numeros": 20
+  }
+}

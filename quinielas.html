@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 Quinielas - Resultados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        
+        .quinielas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .quiniela-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .quiniela-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .quiniela-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .quiniela-nombre {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .quiniela-modalidad {
+            background: #764ba2;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .letras-section {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .letras-title {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .letras {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            letter-spacing: 8px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .numeros-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+        
+        .numero-item {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 15px 10px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+        
+        .numero-item:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+        }
+        
+        .numero-posicion {
+            font-size: 0.75em;
+            color: #a0aec0;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .numero-valor {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2d3748;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .stats-section {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stats-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-numero {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-veces {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .info-bar {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        .sorteo-info {
+            font-size: 1.2em;
+        }
+        
+        .sorteo-fecha {
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .update-time {
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .quinielas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .numeros-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 Quinielas de Argentina</h1>
+        <p class="subtitle">Sorteo #51749 - 05/12/2025</p>
+        
+        <div class="info-bar">
+            <div class="sorteo-info">
+                📅 Sorteo <span class="sorteo-fecha">#51749</span> | 
+                Total de Quinielas: <span class="sorteo-fecha">4</span>
+            </div>
+            <div class="update-time">
+                Última actualización: 05/12/2025 22:21:45
+            </div>
+        </div>
+        
+        <div id="content" class="quinielas-grid"></div>
+        <div id="stats" class="stats-section"></div>
+    </div>
+
+    <script>
+        // Datos embebidos directamente en el HTML
+        const DATOS_SORTEO = {
+                "success": true,
+                "sorteo_id": "51749",
+                "total_quinielas": 4,
+                "data": [
+                                {
+                                                "nombre_quiniela": "Buenos Aires",
+                                                "sorteo_id": "51749",
+                                                "modalidad": null,
+                                                "letras": null,
+                                                "numeros": [
+                                                                {
+                                                                                "posicion": "01",
+                                                                                "numero": "5255"
+                                                                },
+                                                                {
+                                                                                "posicion": "02",
+                                                                                "numero": "3436"
+                                                                },
+                                                                {
+                                                                                "posicion": "03",
+                                                                                "numero": "6310"
+                                                                },
+                                                                {
+                                                                                "posicion": "04",
+                                                                                "numero": "8909"
+                                                                },
+                                                                {
+                                                                                "posicion": "05",
+                                                                                "numero": "2517"
+                                                                },
+                                                                {
+                                                                                "posicion": "06",
+                                                                                "numero": "2087"
+                                                                },
+                                                                {
+                                                                                "posicion": "07",
+                                                                                "numero": "5108"
+                                                                },
+                                                                {
+                                                                                "posicion": "08",
+                                                                                "numero": "2773"
+                                                                },
+                                                                {
+                                                                                "posicion": "09",
+                                                                                "numero": "2751"
+                                                                },
+                                                                {
+                                                                                "posicion": "10",
+                                                                                "numero": "4969"
+                                                                },
+                                                                {
+                                                                                "posicion": "11",
+                                                                                "numero": "1384"
+                                                                },
+                                                                {
+                                                                                "posicion": "12",
+                                                                                "numero": "4491"
+                                                                },
+                                                                {
+                                                                                "posicion": "13",
+                                                                                "numero": "8186"
+                                                                },
+                                                                {
+                                                                                "posicion": "14",
+                                                                                "numero": "9884"
+                                                                },
+                                                                {
+                                                                                "posicion": "15",
+                                                                                "numero": "2712"
+                                                                },
+                                                                {
+                                                                                "posicion": "16",
+                                                                                "numero": "1300"
+                                                                },
+                                                                {
+                                                                                "posicion": "17",
+                                                                                "numero": "4386"
+                                                                },
+                                                                {
+                                                                                "posicion": "18",
+                                                                                "numero": "5292"
+                                                                },
+                                                                {
+                                                                                "posicion": "19",
+                                                                                "numero": "6643"
+                                                                },
+                                                                {
+                                                                                "posicion": "20",
+                                                                                "numero": "0257"
+                                                                }
+                                                ],
+                                                "cantidad_numeros": 20
+                                },
+                                {
+                                                "nombre_quiniela": "Ciudad",
+                                                "sorteo_id": "51749",
+                                                "modalidad": "PREVIA",
+                                                "letras": "CHHR",
+                                                "numeros": [
+                                                                {
+                                                                                "posicion": "01",
+                                                                                "numero": "7241"
+                                                                },
+                                                                {
+                                                                                "posicion": "02",
+                                                                                "numero": "8752"
+                                                                },
+                                                                {
+                                                                                "posicion": "03",
+                                                                                "numero": "5119"
+                                                                },
+                                                                {
+                                                                                "posicion": "04",
+                                                                                "numero": "0240"
+                                                                },
+                                                                {
+                                                                                "posicion": "05",
+                                                                                "numero": "4421"
+                                                                },
+                                                                {
+                                                                                "posicion": "06",
+                                                                                "numero": "0992"
+                                                                },
+                                                                {
+                                                                                "posicion": "07",
+                                                                                "numero": "5981"
+                                                                },
+                                                                {
+                                                                                "posicion": "08",
+                                                                                "numero": "6578"
+                                                                },
+                                                                {
+                                                                                "posicion": "09",
+                                                                                "numero": "6944"
+                                                                },
+                                                                {
+                                                                                "posicion": "10",
+                                                                                "numero": "2032"
+                                                                },
+                                                                {
+                                                                                "posicion": "11",
+                                                                                "numero": "6671"
+                                                                },
+                                                                {
+                                                                                "posicion": "12",
+                                                                                "numero": "5737"
+                                                                },
+                                                                {
+                                                                                "posicion": "13",
+                                                                                "numero": "1593"
+                                                                },
+                                                                {
+                                                                                "posicion": "14",
+                                                                                "numero": "9651"
+                                                                },
+                                                                {
+                                                                                "posicion": "15",
+                                                                                "numero": "8774"
+                                                                },
+                                                                {
+                                                                                "posicion": "16",
+                                                                                "numero": "8750"
+                                                                },
+                                                                {
+                                                                                "posicion": "17",
+                                                                                "numero": "0794"
+                                                                },
+                                                                {
+                                                                                "posicion": "18",
+                                                                                "numero": "6703"
+                                                                },
+                                                                {
+                                                                                "posicion": "19",
+                                                                                "numero": "8014"
+                                                                },
+                                                                {
+                                                                                "posicion": "20",
+                                                                                "numero": "8191"
+                                                                }
+                                                ],
+                                                "cantidad_numeros": 20
+                                },
+                                {
+                                                "nombre_quiniela": "Córdoba",
+                                                "sorteo_id": "51749",
+                                                "modalidad": null,
+                                                "letras": null,
+                                                "numeros": [
+                                                                {
+                                                                                "posicion": "01",
+                                                                                "numero": "0183"
+                                                                },
+                                                                {
+                                                                                "posicion": "02",
+                                                                                "numero": "6978"
+                                                                },
+                                                                {
+                                                                                "posicion": "03",
+                                                                                "numero": "1493"
+                                                                },
+                                                                {
+                                                                                "posicion": "04",
+                                                                                "numero": "5557"
+                                                                },
+                                                                {
+                                                                                "posicion": "05",
+                                                                                "numero": "7495"
+                                                                },
+                                                                {
+                                                                                "posicion": "06",
+                                                                                "numero": "4593"
+                                                                },
+                                                                {
+                                                                                "posicion": "07",
+                                                                                "numero": "4090"
+                                                                },
+                                                                {
+                                                                                "posicion": "08",
+                                                                                "numero": "0150"
+                                                                },
+                                                                {
+                                                                                "posicion": "09",
+                                                                                "numero": "3968"
+                                                                },
+                                                                {
+                                                                                "posicion": "10",
+                                                                                "numero": "2340"
+                                                                },
+                                                                {
+                                                                                "posicion": "11",
+                                                                                "numero": "5455"
+                                                                },
+                                                                {
+                                                                                "posicion": "12",
+                                                                                "numero": "3178"
+                                                                },
+                                                                {
+                                                                                "posicion": "13",
+                                                                                "numero": "8187"
+                                                                },
+                                                                {
+                                                                                "posicion": "14",
+                                                                                "numero": "9218"
+                                                                },
+                                                                {
+                                                                                "posicion": "15",
+                                                                                "numero": "6561"
+                                                                },
+                                                                {
+                                                                                "posicion": "16",
+                                                                                "numero": "3797"
+                                                                },
+                                                                {
+                                                                                "posicion": "17",
+                                                                                "numero": "3363"
+                                                                },
+                                                                {
+                                                                                "posicion": "18",
+                                                                                "numero": "2045"
+                                                                },
+                                                                {
+                                                                                "posicion": "19",
+                                                                                "numero": "7073"
+                                                                },
+                                                                {
+                                                                                "posicion": "20",
+                                                                                "numero": "5627"
+                                                                }
+                                                ],
+                                                "cantidad_numeros": 20
+                                },
+                                {
+                                                "nombre_quiniela": "Santa Fe",
+                                                "sorteo_id": "51749",
+                                                "modalidad": null,
+                                                "letras": null,
+                                                "numeros": [
+                                                                {
+                                                                                "posicion": "01",
+                                                                                "numero": "1299"
+                                                                },
+                                                                {
+                                                                                "posicion": "02",
+                                                                                "numero": "9151"
+                                                                },
+                                                                {
+                                                                                "posicion": "03",
+                                                                                "numero": "5818"
+                                                                },
+                                                                {
+                                                                                "posicion": "04",
+                                                                                "numero": "3918"
+                                                                },
+                                                                {
+                                                                                "posicion": "05",
+                                                                                "numero": "4752"
+                                                                },
+                                                                {
+                                                                                "posicion": "06",
+                                                                                "numero": "2252"
+                                                                },
+                                                                {
+                                                                                "posicion": "07",
+                                                                                "numero": "4370"
+                                                                },
+                                                                {
+                                                                                "posicion": "08",
+                                                                                "numero": "4982"
+                                                                },
+                                                                {
+                                                                                "posicion": "09",
+                                                                                "numero": "7906"
+                                                                },
+                                                                {
+                                                                                "posicion": "10",
+                                                                                "numero": "9949"
+                                                                },
+                                                                {
+                                                                                "posicion": "11",
+                                                                                "numero": "0953"
+                                                                },
+                                                                {
+                                                                                "posicion": "12",
+                                                                                "numero": "5348"
+                                                                },
+                                                                {
+                                                                                "posicion": "13",
+                                                                                "numero": "5582"
+                                                                },
+                                                                {
+                                                                                "posicion": "14",
+                                                                                "numero": "6268"
+                                                                },
+                                                                {
+                                                                                "posicion": "15",
+                                                                                "numero": "4778"
+                                                                },
+                                                                {
+                                                                                "posicion": "16",
+                                                                                "numero": "5418"
+                                                                },
+                                                                {
+                                                                                "posicion": "17",
+                                                                                "numero": "6220"
+                                                                },
+                                                                {
+                                                                                "posicion": "18",
+                                                                                "numero": "5265"
+                                                                },
+                                                                {
+                                                                                "posicion": "19",
+                                                                                "numero": "1847"
+                                                                },
+                                                                {
+                                                                                "posicion": "20",
+                                                                                "numero": "3441"
+                                                                }
+                                                ],
+                                                "cantidad_numeros": 20
+                                }
+                ]
+};
+
+        const ESTADISTICAS = {
+                "success": true,
+                "quiniela": "Todas",
+                "top_20": [
+                                {
+                                                "numero": "9949",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "9884",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "9651",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "9218",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "9151",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "8909",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "8774",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "8752",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "8750",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "8191",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "8187",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "8186",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "8014",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "7906",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "7495",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "7241",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "7073",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "6978",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "6944",
+                                                "veces": 3
+                                },
+                                {
+                                                "numero": "6703",
+                                                "veces": 3
+                                }
+                ]
+};
+        
+        function mostrarDatos() {
+            const content = document.getElementById('content');
+            content.innerHTML = '';
+            
+            DATOS_SORTEO.data.forEach(quiniela => {
+                const card = document.createElement('div');
+                card.className = 'quiniela-card';
+                
+                let letrasHTML = '';
+                if (quiniela.letras) {
+                    letrasHTML = `
+                        <div class="letras-section">
+                            <div class="letras-title">🔤 Letras</div>
+                            <div class="letras">${quiniela.letras}</div>
+                        </div>
+                    `;
+                }
+                
+                const numerosHTML = quiniela.numeros.map(num => `
+                    <div class="numero-item">
+                        <div class="numero-posicion">#${num.posicion}</div>
+                        <div class="numero-valor">${num.numero}</div>
+                    </div>
+                `).join('');
+                
+                let emoji = '🎯';
+                if (quiniela.nombre_quiniela === 'Ciudad') emoji = '🏙️';
+                else if (quiniela.nombre_quiniela === 'Buenos Aires') emoji = '🌆';
+                else if (quiniela.nombre_quiniela === 'Santa Fe') emoji = '🏛️';
+                else if (quiniela.nombre_quiniela === 'Córdoba') emoji = '⛰️';
+                
+                card.innerHTML = `
+                    <div class="quiniela-header">
+                        <div class="quiniela-nombre">${emoji} ${quiniela.nombre_quiniela}</div>
+                        ${quiniela.modalidad ? `<div class="quiniela-modalidad">${quiniela.modalidad}</div>` : ''}
+                    </div>
+                    ${letrasHTML}
+                    <div class="numeros-grid">
+                        ${numerosHTML}
+                    </div>
+                `;
+                
+                content.appendChild(card);
+            });
+            
+            // Mostrar estadísticas
+            const statsSection = document.getElementById('stats');
+            statsSection.innerHTML = `
+                <div class="stats-title">📊 Números Más Frecuentes</div>
+                <div class="stats-grid">
+                    ${ESTADISTICAS.top_20.map(stat => `
+                        <div class="stat-item">
+                            <div class="stat-numero">${stat.numero}</div>
+                            <div class="stat-veces">${stat.veces} veces</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        // Mostrar datos al cargar la página
+        mostrarDatos();
+    </script>
+</body>
+</html>

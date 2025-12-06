@@ -1,0 +1,92 @@
+{
+  "success": true,
+  "data": {
+    "nombre_quiniela": "Ciudad",
+    "sorteo_id": "51749",
+    "modalidad": "PREVIA",
+    "letras": "CHHR",
+    "numeros": [
+      {
+        "posicion": "01",
+        "numero": "7241"
+      },
+      {
+        "posicion": "02",
+        "numero": "8752"
+      },
+      {
+        "posicion": "03",
+        "numero": "5119"
+      },
+      {
+        "posicion": "04",
+        "numero": "0240"
+      },
+      {
+        "posicion": "05",
+        "numero": "4421"
+      },
+      {
+        "posicion": "06",
+        "numero": "0992"
+      },
+      {
+        "posicion": "07",
+        "numero": "5981"
+      },
+      {
+        "posicion": "08",
+        "numero": "6578"
+      },
+      {
+        "posicion": "09",
+        "numero": "6944"
+      },
+      {
+        "posicion": "10",
+        "numero": "2032"
+      },
+      {
+        "posicion": "11",
+        "numero": "6671"
+      },
+      {
+        "posicion": "12",
+        "numero": "5737"
+      },
+      {
+        "posicion": "13",
+        "numero": "1593"
+      },
+      {
+        "posicion": "14",
+        "numero": "9651"
+      },
+      {
+        "posicion": "15",
+        "numero": "8774"
+      },
+      {
+        "posicion": "16",
+        "numero": "8750"
+      },
+      {
+        "posicion": "17",
+        "numero": "0794"
+      },
+      {
+        "posicion": "18",
+        "numero": "6703"
+      },
+      {
+        "posicion": "19",
+        "numero": "8014"
+      },
+      {
+        "posicion": "20",
+        "numero": "8191"
+      }
+    ],
+    "cantidad_numeros": 20
+  }
+}

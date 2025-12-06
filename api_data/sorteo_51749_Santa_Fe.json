@@ -1,0 +1,92 @@
+{
+  "success": true,
+  "data": {
+    "nombre_quiniela": "Santa Fe",
+    "sorteo_id": "51749",
+    "modalidad": null,
+    "letras": null,
+    "numeros": [
+      {
+        "posicion": "01",
+        "numero": "1299"
+      },
+      {
+        "posicion": "02",
+        "numero": "9151"
+      },
+      {
+        "posicion": "03",
+        "numero": "5818"
+      },
+      {
+        "posicion": "04",
+        "numero": "3918"
+      },
+      {
+        "posicion": "05",
+        "numero": "4752"
+      },
+      {
+        "posicion": "06",
+        "numero": "2252"
+      },
+      {
+        "posicion": "07",
+        "numero": "4370"
+      },
+      {
+        "posicion": "08",
+        "numero": "4982"
+      },
+      {
+        "posicion": "09",
+        "numero": "7906"
+      },
+      {
+        "posicion": "10",
+        "numero": "9949"
+      },
+      {
+        "posicion": "11",
+        "numero": "0953"
+      },
+      {
+        "posicion": "12",
+        "numero": "5348"
+      },
+      {
+        "posicion": "13",
+        "numero": "5582"
+      },
+      {
+        "posicion": "14",
+        "numero": "6268"
+      },
+      {
+        "posicion": "15",
+        "numero": "4778"
+      },
+      {
+        "posicion": "16",
+        "numero": "5418"
+      },
+      {
+        "posicion": "17",
+        "numero": "6220"
+      },
+      {
+        "posicion": "18",
+        "numero": "5265"
+      },
+      {
+        "posicion": "19",
+        "numero": "1847"
+      },
+      {
+        "posicion": "20",
+        "numero": "3441"
+      }
+    ],
+    "cantidad_numeros": 20
+  }
+}

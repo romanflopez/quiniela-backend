@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 Test API Quinielas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .test-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .result {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status.online {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .status.offline {
+            background: #f56565;
+            color: white;
+        }
+        
+        .endpoint-url {
+            background: #edf2f7;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            color: #2d3748;
+            margin: 10px 0;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 Test API Quinielas</h1>
+        
+        <!-- Health Check -->
+        <div class="test-section">
+            <h2>1. Health Check <span id="status" class="status offline">●</span></h2>
+            <div class="endpoint-url">GET http://localhost:5000/health</div>
+            <button onclick="testHealth()">🔍 Probar Health</button>
+            <div id="health-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <!-- API Info -->
+        <div class="test-section">
+            <h2>2. Info de la API</h2>
+            <div class="endpoint-url">GET http://localhost:5000/</div>
+            <button onclick="testInfo()">📊 Ver Info</button>
+            <div id="info-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <!-- Sorteos -->
+        <div class="test-section">
+            <h2>3. Lista de Sorteos</h2>
+            <div class="endpoint-url">GET http://localhost:5000/api/sorteos</div>
+            <button onclick="testSorteos()">🎯 Ver Sorteos</button>
+            <div id="sorteos-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <!-- Sorteo Específico -->
+        <div class="test-section">
+            <h2>4. Sorteo Específico (51749)</h2>
+            <div class="endpoint-url">GET http://localhost:5000/api/sorteo/51749</div>
+            <button onclick="testSorteo('51749')">🎲 Ver Sorteo 51749</button>
+            <div id="sorteo-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <!-- Quiniela Específica -->
+        <div class="test-section">
+            <h2>5. Quinielas Específicas</h2>
+            <div class="endpoint-url">GET http://localhost:5000/api/sorteo/51749/{quiniela}</div>
+            <button onclick="testQuiniela('51749', 'Ciudad')">🏙️ Ciudad</button>
+            <button onclick="testQuiniela('51749', 'Buenos Aires')">🌆 Buenos Aires</button>
+            <button onclick="testQuiniela('51749', 'Santa Fe')">🏛️ Santa Fe</button>
+            <button onclick="testQuiniela('51749', 'Córdoba')">⛰️ Córdoba</button>
+            <div id="quiniela-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <!-- Buscar Número -->
+        <div class="test-section">
+            <h2>6. Buscar Número</h2>
+            <div class="endpoint-url">GET http://localhost:5000/api/buscar/{numero}</div>
+            <input type="text" id="numero-input" placeholder="Ingresa un número (ej: 7241)" 
+                   style="padding: 10px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 16px; margin-right: 10px;">
+            <button onclick="buscarNumero()">🔎 Buscar</button>
+            <div id="buscar-result" class="result" style="display: none;"></div>
+        </div>
+        
+        <!-- Estadísticas -->
+        <div class="test-section">
+            <h2>7. Estadísticas de Números</h2>
+            <div class="endpoint-url">GET http://localhost:5000/api/estadisticas</div>
+            <button onclick="testEstadisticas()">📈 Todas las Quinielas</button>
+            <button onclick="testEstadisticas('Ciudad')">🏙️ Ciudad</button>
+            <button onclick="testEstadisticas('Buenos Aires')">🌆 Buenos Aires</button>
+            <div id="stats-result" class="result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000';
+        
+        // Test health check on load
+        window.addEventListener('load', () => {
+            testHealth();
+        });
+        
+        async function makeRequest(url, resultId) {
+            const resultDiv = document.getElementById(resultId);
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<pre>Cargando...</pre>';
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<pre style="color: red;">❌ Error: ${error.message}\n\n¿El servidor está corriendo?\nEjecuta: python app.py</pre>`;
+            }
+        }
+        
+        async function testHealth() {
+            const statusSpan = document.getElementById('status');
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                if (data.status === 'healthy') {
+                    statusSpan.textContent = '● ONLINE';
+                    statusSpan.className = 'status online';
+                }
+                
+                const resultDiv = document.getElementById('health-result');
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                statusSpan.textContent = '● OFFLINE';
+                statusSpan.className = 'status offline';
+                
+                const resultDiv = document.getElementById('health-result');
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<pre style="color: red;">❌ Error: No se puede conectar al servidor\n\nAsegúrate de ejecutar:\ncd E:\\apps\\quiniela\\backend\npython app.py</pre>`;
+            }
+        }
+        
+        function testInfo() {
+            makeRequest(`${API_BASE}/`, 'info-result');
+        }
+        
+        function testSorteos() {
+            makeRequest(`${API_BASE}/api/sorteos`, 'sorteos-result');
+        }
+        
+        function testSorteo(sorteoId) {
+            makeRequest(`${API_BASE}/api/sorteo/${sorteoId}`, 'sorteo-result');
+        }
+        
+        function testQuiniela(sorteoId, quiniela) {
+            makeRequest(`${API_BASE}/api/sorteo/${sorteoId}/${encodeURIComponent(quiniela)}`, 'quiniela-result');
+        }
+        
+        function buscarNumero() {
+            const numero = document.getElementById('numero-input').value;
+            if (!numero) {
+                alert('Por favor ingresa un número');
+                return;
+            }
+            makeRequest(`${API_BASE}/api/buscar/${numero}`, 'buscar-result');
+        }
+        
+        function testEstadisticas(quiniela = null) {
+            const url = quiniela 
+                ? `${API_BASE}/api/estadisticas?quiniela=${encodeURIComponent(quiniela)}`
+                : `${API_BASE}/api/estadisticas`;
+            makeRequest(url, 'stats-result');
+        }
+    </script>
+</body>
+</html>
+

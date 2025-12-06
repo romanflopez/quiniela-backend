@@ -1,0 +1,92 @@
+{
+  "success": true,
+  "data": {
+    "nombre_quiniela": "Córdoba",
+    "sorteo_id": "51749",
+    "modalidad": null,
+    "letras": null,
+    "numeros": [
+      {
+        "posicion": "01",
+        "numero": "0183"
+      },
+      {
+        "posicion": "02",
+        "numero": "6978"
+      },
+      {
+        "posicion": "03",
+        "numero": "1493"
+      },
+      {
+        "posicion": "04",
+        "numero": "5557"
+      },
+      {
+        "posicion": "05",
+        "numero": "7495"
+      },
+      {
+        "posicion": "06",
+        "numero": "4593"
+      },
+      {
+        "posicion": "07",
+        "numero": "4090"
+      },
+      {
+        "posicion": "08",
+        "numero": "0150"
+      },
+      {
+        "posicion": "09",
+        "numero": "3968"
+      },
+      {
+        "posicion": "10",
+        "numero": "2340"
+      },
+      {
+        "posicion": "11",
+        "numero": "5455"
+      },
+      {
+        "posicion": "12",
+        "numero": "3178"
+      },
+      {
+        "posicion": "13",
+        "numero": "8187"
+      },
+      {
+        "posicion": "14",
+        "numero": "9218"
+      },
+      {
+        "posicion": "15",
+        "numero": "6561"
+      },
+      {
+        "posicion": "16",
+        "numero": "3797"
+      },
+      {
+        "posicion": "17",
+        "numero": "3363"
+      },
+      {
+        "posicion": "18",
+        "numero": "2045"
+      },
+      {
+        "posicion": "19",
+        "numero": "7073"
+      },
+      {
+        "posicion": "20",
+        "numero": "5627"
+      }
+    ],
+    "cantidad_numeros": 20
+  }
+}
