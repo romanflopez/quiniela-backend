@@ -59,3 +59,12 @@ htmlcov/
 # Temporary
 *.tmp
 temp/
+
+# Archivos de backup
+*_old.py
+*_old.*
+
+# Archivos de desarrollo local
+*.bat
+*.html
+api_data/
